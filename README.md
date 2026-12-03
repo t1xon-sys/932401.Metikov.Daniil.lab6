@@ -31,16 +31,3 @@ python main.py
 API отвечает 503 `{"error":"Offline: API недоступно"}`.
 
 
-## Express → FastAPI
-
-| Express | FastAPI |
-|---|---|
-| `npm init`, `npm i express` | `pip install fastapi uvicorn`, `requirements.txt` |
-| `app.get('/about', ...)` | `@app.get("/about")` |
-| `req.params.name` (`/api/greet/:name`) | аргумент функции `name` (`/api/greet/{name}`) |
-| `req.query.lang` | аргумент `lang: str = "en"` |
-| `res.status(400).json({...})` | `JSONResponse(status_code=400, content={...})` |
-| `app.use((req,res,next) => ...)` | `@app.middleware("http")` |
-| `express.static('public')` | `app.mount("/", StaticFiles(directory="public"))` |
-| `app.use((req,res) => res.status(404)...)` | `@app.exception_handler(StarletteHTTPException)` |
-| `app.listen(3000)` | `uvicorn.run(app, port=3000)` |
