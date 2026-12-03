@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Приветствие с локализацией</title>
+  <meta name="theme-color" content="#2563eb">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/" class="active">Главная</a>
+      <a href="/about">О себе</a>
+    </nav>
+    <span id="net-status" class="badge">онлайн</span>
+  </header>
+
+  <main>
+    <h1>Приветствие с локализацией</h1>
+
+    <form id="greet-form">
+      <label>
+        Имя
+        <input id="name" type="text" placeholder="Например, Daniil" autocomplete="off">
+      </label>
+      <label>
+        Язык
+        <select id="lang">
+          <option value="en">English (по умолчанию)</option>
+          <option value="ru">Русский</option>
+        </select>
+      </label>
+      <button type="submit">Поприветствовать</button>
+    </form>
+
+    <p class="hint">Запрос: <code id="request-url">—</code></p>
+    <pre id="result">Здесь появится JSON-ответ сервера</pre>
+
+    <button id="status-btn" class="secondary">Проверить /api/status</button>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
