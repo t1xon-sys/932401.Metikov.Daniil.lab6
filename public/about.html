@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>О себе</title>
+  <meta name="theme-color" content="#2563eb">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/">Главная</a>
+      <a href="/about" class="active">О себе</a>
+    </nav>
+    <span id="net-status" class="badge">онлайн</span>
+  </header>
+
+  <main>
+    <h1>О себе</h1>
+    <p>Даниил, студент НИ ТГУ, Институт прикладной математики и компьютерных наук,
+       направление 02.03.02 «Фундаментальная информатика».</p>
+    <p>Лабораторная работа №6, вариант 1: сервер на FastAPI, отдающий статику,
+       API приветствия с локализацией и PWA с офлайн-режимом.</p>
+
+    <h2>API</h2>
+    <ul>
+      <li><code>GET /api/greet/:name</code> — приветствие (по умолчанию английский)</li>
+      <li><code>GET /api/greet/:name?lang=ru</code> — приветствие на русском</li>
+      <li><code>GET /api/status</code> — статус сервера</li>
+    </ul>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
