@@ -46,7 +46,6 @@ if (form) {
     e.preventDefault();
     const name = document.getElementById("name").value.trim();
     const lang = document.getElementById("lang").value;
-    // name -> параметр маршрута, lang -> query-параметр
     callApi(`/api/greet/${encodeURIComponent(name)}?lang=${lang}`);
   });
 
