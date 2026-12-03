@@ -1,32 +1,20 @@
-# Лабораторная работа №6, вариант 1 — FastAPI + PWA
+# Лабораторная работа №6, вариант 1 
+
+## Цель работы
+Освоить запуск серверного приложения, работу с модулями и создание простого
+HTTP-сервера, а также превратить статический сайт в PWA — устанавливаемое
+приложение с офлайн-режимом.
 
 ## Запуск
 
 ```bash
-python -m venv venv
-venv\Scripts\activate          # Windows  (Linux/macOS: source venv/bin/activate)
 pip install -r requirements.txt
-python main.py                 # или: uvicorn main:app --reload --port 3000
+python main.py                 
 ```
 
-Открыть: http://localhost:3000 (именно localhost: service worker работает только на localhost или по HTTPS).
-Автодокументация API: http://localhost:3000/docs
+Открыть: http: ссылку указанную в терминале 
 
-## Структура
 
-```
-lab6-fastapi/
-├── main.py            # сервер: маршруты, валидация, 404, логирование, статика
-├── requirements.txt   # зависимости (аналог package.json)
-└── public/            # статика (аналог express.static('public'))
-    ├── index.html     # главная: форма запроса к API
-    ├── about.html     # о себе
-    ├── style.css
-    ├── app.js         # регистрация service worker + fetch к API
-    ├── manifest.json  # манифест PWA
-    ├── sw.js          # service worker: кеш статики, офлайн
-    └── icons/         # иконки 192 и 512
-```
 
 ## Проверка
 
@@ -39,10 +27,9 @@ lab6-fastapi/
 | `GET /abc` | 404 `{"error":"Not found"}` |
 | `GET /api/status` | 200 `{"status":"ok","timestamp":"..."}` |
 
-Офлайн: DevTools → Application → Service Workers (должен быть activated),
-затем Network → Offline → обновить страницу — / и /about открываются из кеша,
+Офлайн Режим:  Network → Offline → обновить страницу — / и /about открываются из кеша,
 API отвечает 503 `{"error":"Offline: API недоступно"}`.
-Установка: значок «Установить приложение» в адресной строке Chrome/Edge.
+
 
 ## Express → FastAPI
 
